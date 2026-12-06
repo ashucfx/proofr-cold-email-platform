@@ -62,7 +62,7 @@ I did not guess or add founder email addresses to the app. The separate research
 
 ## 📄 Assessment notes
 
-The full product rationale, sourcing approach, matching logic, contact-finding method, costs, and next steps are in [`docs/assessment.md`](docs/assessment.md). The sources are collected in [`docs/sources.md`](docs/sources.md). The assessment file is ready to put into the separate Google Doc requested in the brief.
+The full product rationale, sourcing approach, matching logic, contact-finding method, costs, and next steps are in [`docs/assessment.md`](docs/assessment.md). The sources are collected in [`docs/sources.md`](docs/sources.md). I also put the assessment in a [separate Google Doc](https://docs.google.com/document/d/1oC9eo7ufCTXNA1-Z4BJMVFJxLW6S3ZrtoNYTTFAwlJ0/edit), set to “Anyone with the link — Viewer,” as the brief requests.
 
 ## 🔒 What I kept out
 
