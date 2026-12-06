@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f7f3" />
+  <meta name="description" content="A thoughtful, evidence-led workspace for finding Indian startups and writing better first notes." />
+  <title>Foundry — find your next team</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Foundry home"><span class="brand-mark">f</span><span>foundry<span class="brand-dot">.</span></span></a>
+      <div class="workspace-label">YOUR WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <button class="nav-item active" data-view="discover"><span class="nav-icon">⌕</span><span>Discover</span><span class="nav-count" id="navCount">08</span></button>
+        <button class="nav-item" data-view="saved"><span class="nav-icon">♡</span><span>Saved</span><span class="nav-count" id="savedCount">00</span></button>
+        <button class="nav-item" data-view="drafts"><span class="nav-icon">✉</span><span>Drafts</span><span class="nav-count" id="draftCount">00</span></button>
+      </nav>
+      <div class="side-divider"></div>
+      <div class="workspace-label">YOUR PROFILE</div>
+      <button class="profile-shortcut" id="editProfile"><div class="avatar avatar-you">A</div><span><b id="sideName">Your profile</b><small id="sideRole">Add your background</small></span><span class="chevron">›</span></button>
+      <div class="side-bottom"><div class="privacy-card"><span class="privacy-icon">✳</span><div><b>Thoughtful by design</b><p>Every draft stays yours. Nothing sends without you.</p></div></div><div class="side-footer"><span class="online-dot"></span> Private workspace <span class="version">v1.0</span></div></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div class="crumb"><span>Workspace</span><i>/</i><b id="crumbCurrent">Discover</b></div><div class="top-actions"><span class="local-pill"><span class="local-dot"></span> Saved on this device</span><button class="icon-button" id="helpButton" aria-label="About Foundry">?</button><div class="avatar avatar-you top-avatar" id="topAvatar">A</div></div></header>
+      <section class="view active" id="discoverView">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> A better first conversation</div><h1>Find your next<br/><em>good fit.</em></h1><p class="page-intro">A curated map of ambitious Indian startups, ranked around what you want to build.</p></div><button class="profile-cta" id="editProfileTop"><span class="profile-cta-icon">↗</span><span><small>YOUR PROFILE</small><b id="profileCtaText">Make it yours</b></span><span class="cta-arrow">→</span></button></div>
+        <div class="profile-banner" id="profileBanner"><div class="banner-icon">✳</div><div><b>Start with the work you want to do.</b><p>Add a few interests to make your matches more meaningful.</p></div><button class="text-button" id="bannerEdit">Set up profile <span>→</span></button></div>
+        <div class="section-row"><div><div class="section-kicker">THE SHORTLIST <span class="tiny-spark">✳</span></div><h2>Teams worth a closer look</h2></div><div class="result-meta"><span id="resultCount">8 teams</span><span class="meta-sep">·</span><span>India</span></div></div>
+        <div class="toolbar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search companies, people, or ideas" autocomplete="off"/><kbd>⌘ K</kbd></label><div class="filter-group" id="filters"><button class="filter active" data-filter="All">All <span>08</span></button><button class="filter" data-filter="AI & ML">AI & ML</button><button class="filter" data-filter="Health tech">Health tech</button><button class="filter" data-filter="Climate">Climate</button><button class="filter" data-filter="Fintech">Fintech</button><button class="filter" data-filter="Future of work">Future of work</button><button class="filter" data-filter="Consumer tech">Consumer</button></div><button class="sort-button" id="sortButton">Best match <span>⌄</span></button></div>
+        <div class="company-grid" id="companyGrid" aria-live="polite"></div>
+        <div class="empty-state hidden" id="emptyState"><div class="empty-symbol">⌕</div><h3>No teams found</h3><p>Try another search or choose a different focus area.</p><button class="text-button" id="clearSearch">Clear filters <span>→</span></button></div>
+        <footer class="page-foot"><span>Small list. Carefully considered.</span><span><button id="methodLink" class="subtle-link">How we rank <span>↗</span></button><span class="foot-dot">·</span> No emails sent from Foundry</span></footer>
+      </section>
+
+      <section class="view secondary-view" id="savedView"><div class="simple-heading"><div class="eyebrow"><span class="eyebrow-line"></span> YOUR COLLECTION</div><h1>Keep the ones<br/><em>that stay with you.</em></h1><p class="page-intro">A quiet place for the teams you want to come back to.</p></div><div class="section-row"><div><div class="section-kicker">SAVED TEAMS</div><h2 id="savedHeading">Your shortlist</h2></div><span class="result-meta" id="savedMeta"></span></div><div class="company-grid" id="savedGrid"></div><div class="empty-state" id="savedEmpty"><div class="empty-symbol">♡</div><h3>A space for possibilities</h3><p>Save a company that catches your eye and it will be waiting here.</p><button class="text-button" data-goto="discover">Explore the shortlist <span>→</span></button></div></section>
+
+      <section class="view secondary-view" id="draftsView"><div class="simple-heading"><div class="eyebrow"><span class="eyebrow-line"></span> YOUR WORDS, YOUR CALL</div><h1>A good note starts<br/><em>with a reason.</em></h1><p class="page-intro">Drafts are assembled from public facts and your own background. Review every line before you use it.</p></div><div class="drafts-layout"><div class="draft-list-wrap"><div class="section-row compact"><div><div class="section-kicker">LOCAL DRAFTS</div><h2>Saved for later</h2></div><span class="result-meta" id="draftsMeta">0 drafts</span></div><div id="draftsList"></div><div class="empty-state" id="draftsEmpty"><div class="empty-symbol">✉</div><h3>Your words, when you're ready</h3><p>Open a company and choose “Write a first note” to start a thoughtful draft.</p><button class="text-button" data-goto="discover">Find a team <span>→</span></button></div></div><aside class="drafts-note"><span class="note-mark">✳</span><div class="section-kicker">A SMALL REMINDER</div><h3>Specific beats polished.</h3><p>A line about why this company matters to you is more memorable than a perfect-sounding template.</p><div class="note-rule"></div><small>Every draft is editable. We never send on your behalf.</small></aside></div></section>
+    </main>
+  </div>
+
+  <div class="overlay hidden" id="modalOverlay" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div id="modalContent"></div></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>
